@@ -114,13 +114,11 @@ def test_inp_p75_for_actions(
         cdp.detach()
 
     p75 = quantiles(samples, n=4, method="inclusive")[2]
-    requirement = "informational" if cpu_rate == 6 else f"limit {INP_LIMIT_MS} ms"
     print(
         f"INP p75 action={action}, tasks={task_count}, CPU={cpu_rate}x "
-        f"({requirement}, {len(samples)} runs): {p75:.1f} ms"
+        f"(limit {INP_LIMIT_MS} ms, {len(samples)} runs): {p75:.1f} ms"
     )
-    if cpu_rate != 6:
-        assert p75 <= INP_LIMIT_MS, (
-            f"INP p75 for {action} with {task_count} tasks at {cpu_rate}x CPU "
-            f"was {p75:.1f} ms; expected <= {INP_LIMIT_MS} ms"
-        )
+    assert p75 <= INP_LIMIT_MS, (
+        f"INP p75 for {action} with {task_count} tasks at {cpu_rate}x CPU "
+        f"was {p75:.1f} ms; expected <= {INP_LIMIT_MS} ms"
+    )
